@@ -385,4 +385,4 @@ Checklist against challenge intent:
 
 ## 14. License
 
-made by vedula uday easwar and santosh sarubu
+made by vedula uday easwar and santhosh sarabu

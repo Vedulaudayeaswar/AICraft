@@ -78,3 +78,7 @@ assets_manifest.json
 
 # Runtime model assets hosted externally (Google Drive)
 127179066/
+
+# Local SSH keys
+uday
+uday.pub
