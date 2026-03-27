@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICraft - Empowering Local Artisans</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header id="main-header">
+      <div class="logo">
+        <span>🎨</span>
+        <span>AICraft</span>
+      </div>
+      <nav>
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="crafts.html" data-i18n="nav.recent">Recent Crafts</a>
+        <div class="nav-item dropdown" id="craftsDropdown">
+          <span>Crafts</span>
+          <div class="dropdown-content" id="craftsMenu">
+            <div class="dropdown-section">
+              <div class="dropdown-title">Browse Crafts</div>
+              <a href="crafts.html" class="dropdown-item new">Recent Crafts</a>
+              <a href="crafts.html?filter=saree" class="dropdown-item"
+                >Sarees</a
+              >
+              <a href="crafts.html?filter=sculpture" class="dropdown-item"
+                >Sculptures</a
+              >
+              <a href="crafts.html?filter=painting" class="dropdown-item"
+                >Paintings</a
+              >
+              <a href="crafts.html?filter=pottery" class="dropdown-item"
+                >Pottery</a
+              >
+              <a href="crafts.html?filter=woodwork" class="dropdown-item"
+                >Woodwork</a
+              >
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-section">
+              <a href="upload-craft.html" class="dropdown-item upload-item">
+                ✨ Upload New Craft
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="middlemen.html" data-i18n="nav.middlemen">Middlemen</a>
+        <a href="login.html" data-i18n="nav.login">Login</a>
+      </nav>
+      <div class="header-right">
+        <select class="language-selector" aria-label="Language selector">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+        <button class="cta-button" data-i18n="header.join">Join Now</button>
+        <button class="audio-button" id="audioButton" aria-label="Play audio">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden Audio Element -->
+    <audio id="headerAudio" src="../audio.mpeg" preload="auto"></audio>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="badge"><br /></div>
+        <h1 data-i18n="hero.title">
+          Empowering Local <span class="gradient-text">Artisans</span>
+        </h1>
+        <h2 data-i18n="hero.subtitle">AI-Powered Marketplace</h2>
+        <p data-i18n="hero.desc">
+          Connecting authentic craftsmanship with global buyers. Discover unique
+          handmade treasures.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" data-i18n="btn.getStarted">
+            Get Started →
+          </button>
+          <button class="btn-secondary" data-i18n="btn.browse">
+            Browse Crafts
+          </button>
+        </div>
+
+        <div class="hero-video">
+          <a href="#" class="video-link">
+            <span class="play-icon">▶</span>
+            <span data-i18n="hero.watch">Watch the launch video</span>
+          </a>
+          <p class="video-description" data-i18n="hero.videoDesc">
+            Introducing AICraft Marketplace<br />& Artisan Connect Platform
+          </p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img
+          src="../images/hero.jpeg"
+          alt="Local artisan creating beautiful crafts"
+        />
+      </div>
+    </section>
+
+    <!-- Logo Carousel Section -->
+    <section class="logo-section">
+      <div class="logo-carousel">
+        <!-- First set of features -->
+        <div class="logo-carousel-wrapper">
+          <div class="feature-text" data-i18n="carousel.aiMatching">
+            AI-Powered Matching
+          </div>
+          <div class="feature-text" data-i18n="carousel.securePayments">
+            Secure Payments
+          </div>
+          <div class="feature-text" data-i18n="carousel.verifiedArtisans">
+            Verified Artisans
+          </div>
+          <div class="feature-text" data-i18n="carousel.globalShipping">
+            Global Shipping
+          </div>
+          <div class="feature-text" data-i18n="carousel.qualityGuaranteed">
+            Quality Guaranteed
+          </div>
+          <div class="feature-text" data-i18n="carousel.support">
+            24/7 Support
+          </div>
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="logo-carousel-wrapper">
+          <div class="feature-text" data-i18n="carousel.aiMatching">
+            AI-Powered Matching
+          </div>
+          <div class="feature-text" data-i18n="carousel.securePayments">
+            Secure Payments
+          </div>
+          <div class="feature-text" data-i18n="carousel.verifiedArtisans">
+            Verified Artisans
+          </div>
+          <div class="feature-text" data-i18n="carousel.globalShipping">
+            Global Shipping
+          </div>
+          <div class="feature-text" data-i18n="carousel.qualityGuaranteed">
+            Quality Guaranteed
+          </div>
+          <div class="feature-text" data-i18n="carousel.support">
+            24/7 Support
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section with Unified Stacking Cards -->
+    <section class="features-section">
+      <div class="features-header">
+        <h2 data-i18n="features.title">Why Choose AICraft.</h2>
+      </div>
+
+      <div class="features-viewport">
+        <div class="features-sticky-wrapper">
+          <div class="features-cards-stack">
+            <!-- Card 1 -->
+            <div class="feature-card" data-index="0">
+              <div class="feature-card-content">
+                <div class="feature-number">1</div>
+                <h3 data-i18n="feature1.title">Discover Authentic Crafts</h3>
+                <p data-i18n="feature1.desc">
+                  Connect directly with local artisans creating handmade
+                  treasures. Every piece tells a unique story of tradition and
+                  craftsmanship.
+                </p>
+              </div>
+              <div class="feature-card-image">
+                <img
+                  src="../images/feature-craft.jpeg"
+                  alt="Artisan craftsmanship"
+                />
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feature-card" data-index="1">
+              <div class="feature-card-content">
+                <div class="feature-number">2</div>
+                <h3 data-i18n="feature2.title">Warm Welcome Experience</h3>
+                <p data-i18n="feature2.desc">
+                  Every artisan receives a personalized onboarding journey. We
+                  help you showcase your craft and connect with buyers
+                  worldwide.
+                </p>
+              </div>
+              <div class="feature-card-image">
+                <img
+                  src="../images/feature-warmwelcome.jpeg"
+                  alt="Welcome experience"
+                />
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feature-card" data-index="2">
+              <div class="feature-card-content">
+                <div class="feature-number">3</div>
+                <h3 data-i18n="feature3.title">Verified Artisans</h3>
+                <p data-i18n="feature3.desc">
+                  All sellers are verified professionals. Our rigorous
+                  verification process ensures authenticity and quality in every
+                  handmade piece.
+                </p>
+              </div>
+              <div class="feature-card-image">
+                <img
+                  src="../images/feature-verified.jpeg"
+                  alt="Verified sellers"
+                />
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="feature-card" data-index="3">
+              <div class="feature-card-content">
+                <div class="feature-number">4</div>
+                <h3 data-i18n="feature4.title">Smart Analytics Dashboard</h3>
+                <p data-i18n="feature4.desc">
+                  Track your sales, customer engagement, and growth metrics.
+                  Data-driven insights help you optimize your craft business.
+                </p>
+              </div>
+              <div class="feature-card-image">
+                <img
+                  src="../images/feature-analytics.jpeg"
+                  alt="Analytics dashboard"
+                />
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="feature-card" data-index="4">
+              <div class="feature-card-content">
+                <div class="feature-number">5</div>
+                <h3 data-i18n="feature5.title">Global Shipping Made Easy</h3>
+                <p data-i18n="feature5.desc">
+                  Integrated shipping solutions with real-time tracking. Get
+                  your handmade creations delivered safely anywhere in the
+                  world.
+                </p>
+              </div>
+              <div class="feature-card-image">
+                <img
+                  src="../images/feature-package.jpeg"
+                  alt="Global shipping"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <div class="products-header">
+        <h2 data-i18n="products.title">Traditional Crafts with Benefits.</h2>
+        <p data-i18n="products.desc">
+          Discover the stories behind authentic handmade treasures from skilled
+          artisans.
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product Card 1: Handwoven Saree -->
+        <a
+          href="https://www.youtube.com/watch?v=9cj5rBIx4rE"
+          target="_blank"
+          class="product-card"
+        >
+          <div class="product-image">
+            <img
+              src="../images/product-saree.jpeg"
+              alt="Traditional handwoven saree"
+            />
+            <div class="play-overlay">
+              <div class="play-icon"></div>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3 data-i18n="product1.title">Handwoven Saree</h3>
+            <p data-i18n="product1.desc">
+              Traditional silk weaving technique passed down through
+              generations. Each thread tells a story of heritage and
+              craftsmanship.
+            </p>
+            <span class="watch-link" data-i18n="products.watchLink"
+              >Watch Making Story</span
+            >
+          </div>
+        </a>
+
+        <!-- Product Card 2: Madhubani Painting -->
+        <a
+          href="https://www.youtube.com/watch?v=NemjpuBHaW0"
+          target="_blank"
+          class="product-card"
+        >
+          <div class="product-image">
+            <img
+              src="../images/product-painting.jpeg"
+              alt="Traditional Madhubani painting"
+            />
+            <div class="play-overlay">
+              <div class="play-icon"></div>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3 data-i18n="product2.title">Madhubani Painting</h3>
+            <p data-i18n="product2.desc">
+              Ancient Indian folk art created with natural dyes and intricate
+              patterns. A vibrant celebration of mythology and nature.
+            </p>
+            <span class="watch-link" data-i18n="products.watchLink"
+              >Watch Making Story</span
+            >
+          </div>
+        </a>
+
+        <!-- Product Card 3: Clay Sculpture -->
+        <a
+          href="https://www.youtube.com/watch?v=2HHcIDzWoVA"
+          target="_blank"
+          class="product-card"
+        >
+          <div class="product-image">
+            <img
+              src="../images/product-clay.jpeg"
+              alt="Traditional clay sculpture"
+            />
+            <div class="play-overlay">
+              <div class="play-icon"></div>
+            </div>
+          </div>
+          <div class="product-content">
+            <h3 data-i18n="product3.title">Clay Sculpture</h3>
+            <p data-i18n="product3.desc">
+              Handcrafted terracotta art using age-old pottery techniques. Every
+              sculpture is uniquely shaped by skilled hands.
+            </p>
+            <span class="watch-link" data-i18n="products.watchLink"
+              >Watch Making Story</span
+            >
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Before/After Transformation Section -->
+    <section class="transformation-section">
+      <div class="transform-heading-wrapper">
+        <h2 class="transform-heading" data-i18n="transform.title">
+          Transforming Lives with AICraft.
+        </h2>
+        <p class="transform-subheading" data-i18n="transform.desc">
+          See how our platform empowers artisans to reach global markets and
+          grow their craft businesses.
+        </p>
+      </div>
+
+      <div class="transformation-viewport">
+        <div class="sticky-container">
+          <!-- State Badge -->
+          <div class="state-badge-wrapper">
+            <div
+              class="state-badge before-badge active"
+              data-i18n="transform.beforeBadge"
+            >
+              BEFORE AICRAFT
+            </div>
+            <div
+              class="state-badge after-badge"
+              data-i18n="transform.afterBadge"
+            >
+              AFTER AICRAFT
+            </div>
+          </div>
+
+          <!-- 3 Cards Grid -->
+          <div class="transformation-grid">
+            <!-- Card 1: Painter -->
+            <div class="transform-card">
+              <div class="image-container">
+                <img
+                  class="sad-image"
+                  src="../images/paintsad.jpeg"
+                  alt="Sad painter"
+                />
+                <img
+                  class="happy-image"
+                  src="../images/painthappy.jpeg"
+                  alt="Happy painter"
+                />
+              </div>
+              <div class="card-content">
+                <h3 class="card-title" data-i18n="transform1.title">
+                  Traditional Painter
+                </h3>
+                <p class="sad-text" data-i18n="transform1.before">
+                  Struggling to find buyers for beautiful Madhubani art
+                </p>
+                <p class="happy-text" data-i18n="transform1.after">
+                  Now reaching customers worldwide with AI-powered marketplace
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 2: Saree Weaver -->
+            <div class="transform-card">
+              <div class="image-container">
+                <img
+                  class="sad-image"
+                  src="../images/sareesad.jpeg"
+                  alt="Sad weaver"
+                />
+                <img
+                  class="happy-image"
+                  src="../images/sareehappy.jpeg"
+                  alt="Happy weaver"
+                />
+              </div>
+              <div class="card-content">
+                <h3 class="card-title" data-i18n="transform2.title">
+                  Saree Weaver
+                </h3>
+                <p class="sad-text" data-i18n="transform2.before">
+                  Limited to local markets with low income
+                </p>
+                <p class="happy-text" data-i18n="transform2.after">
+                  Selling handwoven silk sarees globally with fair pricing
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3: Clay Sculptor -->
+            <div class="transform-card">
+              <div class="image-container">
+                <img
+                  class="sad-image"
+                  src="../images/claysad.jpeg"
+                  alt="Sad potter"
+                />
+                <img
+                  class="happy-image"
+                  src="../images/clayhappy.png"
+                  alt="Happy potter"
+                />
+              </div>
+              <div class="card-content">
+                <h3 class="card-title" data-i18n="transform3.title">
+                  Clay Sculptor
+                </h3>
+                <p class="sad-text" data-i18n="transform3.before">
+                  Work undervalued, no digital presence
+                </p>
+                <p class="happy-text" data-i18n="transform3.after">
+                  Growing business with online orders and recognition
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="testimonials-header">
+        <h2 data-i18n="testimonials.title">What AICraft Users Are Saying.</h2>
+        <div class="testimonials-rating">
+          <div class="stars">
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star half">★</span>
+          </div>
+          <p class="rating-text" data-i18n="testimonials.rating">
+            Based on 1,248 artisan reviews.
+          </p>
+        </div>
+      </div>
+
+      <!-- Infinite Scrolling Carousel -->
+      <div class="testimonials-carousel">
+        <div class="carousel-track">
+          <!-- Testimonial Card 1 -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-1.jpg" alt="Priya" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Priya K.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial1.tag">
+              Madhubani Paintings
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial1.text">
+              AICraft has completely transformed my business. I can now reach
+              customers from around the world who appreciate traditional Indian
+              art. My monthly income has tripled!
+            </p>
+          </div>
+
+          <!-- Testimonial Card 2 -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-2.jpg" alt="Rajesh" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Rajesh M.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial2.tag">
+              Handwoven Sarees
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial2.text">
+              The AI assistant helped me create professional listings in
+              minutes. Orders started coming in from international buyers within
+              the first week. Absolutely amazing platform!
+            </p>
+          </div>
+
+          <!-- Testimonial Card 3 -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-3.jpg" alt="Lakshmi" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Lakshmi D.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial3.tag">
+              Clay Sculptures
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial3.text">
+              I was struggling to sell my terracotta work locally. AICraft
+              connected me with art collectors globally. The platform is so easy
+              to use, even for someone like me who isn't tech-savvy.
+            </p>
+          </div>
+
+          <!-- Testimonial Card 4 -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-4.jpg" alt="Anil" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Anil S.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial4.tag">
+              Wooden Crafts
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial4.text">
+              The marketplace takes care of everything - payments, shipping
+              coordination, customer support. I can focus on what I love:
+              creating beautiful handcrafted pieces.
+            </p>
+          </div>
+
+          <!-- Testimonial Card 5 -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-5.jpg" alt="Meera" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Meera B.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial5.tag">
+              Block Printing
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial5.text">
+              Fair pricing, transparent transactions, and genuine appreciation
+              for our craft. AICraft respects artisans and helps us earn what we
+              truly deserve.
+            </p>
+          </div>
+
+          <!-- Testimonial Card 6 -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-6.jpg" alt="Vikram" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Vikram J.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial6.tag">
+              Metal Crafts
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial6.text">
+              From struggling to make ends meet to having a waitlist of
+              customers. AICraft gave my traditional brass work the global
+              platform it deserved.
+            </p>
+          </div>
+
+          <!-- Duplicate cards for seamless loop -->
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-1.jpg" alt="Priya" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Priya K.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial1.tag">
+              Madhubani Paintings
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial1.text">
+              AICraft has completely transformed my business. I can now reach
+              customers from around the world who appreciate traditional Indian
+              art. My monthly income has tripled!
+            </p>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="card-header">
+              <div class="user-avatar">
+                <img src="../images/avatar-2.jpg" alt="Rajesh" />
+              </div>
+              <div class="user-info">
+                <h4 class="user-name">Rajesh M.</h4>
+                <div class="stars-small">
+                  <span>★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-tag" data-i18n="testimonial2.tag">
+              Handwoven Sarees
+            </div>
+            <p class="testimonial-text" data-i18n="testimonial2.text">
+              The AI assistant helped me create professional listings in
+              minutes. Orders started coming in from international buyers within
+              the first week. Absolutely amazing platform!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <!-- Main Footer Content -->
+      <div class="footer-content">
+        <!-- Left: Tagline -->
+        <div class="footer-left">
+          <h2 class="footer-tagline" data-i18n="footer.tagline">
+            Empowering Artisans.
+          </h2>
+        </div>
+
+        <!-- Right: Footer Links -->
+        <div class="footer-right">
+          <!-- Column 1: Marketplace -->
+          <div class="footer-column">
+            <h4 class="footer-heading" data-i18n="footer.marketplace">
+              Marketplace
+            </h4>
+            <ul class="footer-links">
+              <li>
+                <a href="#browse" data-i18n="footer.browseCrafts"
+                  >Browse Crafts</a
+                >
+              </li>
+              <li>
+                <a href="#artisans" data-i18n="footer.meetArtisans"
+                  >Meet Artisans</a
+                >
+              </li>
+              <li>
+                <a href="#stories" data-i18n="footer.craftStories"
+                  >Craft Stories</a
+                >
+              </li>
+              <li>
+                <a href="#collections" data-i18n="footer.collections"
+                  >Collections</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: For Artisans -->
+          <div class="footer-column">
+            <h4 class="footer-heading" data-i18n="footer.forArtisans">
+              For Artisans
+            </h4>
+            <ul class="footer-links">
+              <li>
+                <a href="#join" data-i18n="footer.joinAicraft">Join AICraft</a>
+              </li>
+              <li><a href="#pricing" data-i18n="footer.pricing">Pricing</a></li>
+              <li><a href="#support" data-i18n="footer.support">Support</a></li>
+              <li>
+                <a href="#success" data-i18n="footer.successStories"
+                  >Success Stories</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Company -->
+          <div class="footer-column">
+            <h4 class="footer-heading" data-i18n="footer.company">Company</h4>
+            <ul class="footer-links">
+              <li><a href="#about" data-i18n="footer.aboutUs">About Us</a></li>
+              <li><a href="#blog" data-i18n="footer.blog">Blog</a></li>
+              <li><a href="#contact" data-i18n="footer.contact">Contact</a></li>
+              <li><a href="#careers" data-i18n="footer.careers">Careers</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Legal -->
+          <div class="footer-column">
+            <h4 class="footer-heading" data-i18n="footer.legal">Legal</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="#privacy" data-i18n="footer.privacy">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#terms" data-i18n="footer.terms">Terms of Service</a>
+              </li>
+              <li>
+                <a href="#refund" data-i18n="footer.refund">Refund Policy</a>
+              </li>
+              <li>
+                <a href="#cookies" data-i18n="footer.cookies">Cookie Policy</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p class="copyright" data-i18n="footer.copyright">
+            © 2026 AICraft. All rights reserved by uday and santosh.
+          </p>
+          <div class="footer-social">
+            <a href="#facebook" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="#twitter" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="#instagram" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  ry="5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <line
+                  x1="17.5"
+                  y1="6.5"
+                  x2="17.51"
+                  y2="6.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/uday-easwar-22290a27a/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="2"
+                  y="9"
+                  width="4"
+                  height="12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="4"
+                  cy="4"
+                  r="2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/lang.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/index.js"></script>
+  </body>
+</html>

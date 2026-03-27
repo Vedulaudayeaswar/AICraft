@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Negotiate Price</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="../css/negotiation.css" />
+  </head>
+  <body>
+    <!-- Header matching index.html -->
+    <header>
+      <a href="index.html" class="logo">
+        <span>🎨</span>
+        <span>AICraft</span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="crafts.html">Crafts</a>
+        <a href="upload-craft.html">Upload Craft</a>
+        <a href="middlemen.html">Middlemen</a>
+      </nav>
+      <div class="header-right">
+        <button class="back-btn" onclick="goBack()">← Back to Upload</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="page-header">
+        <h1>Middleman Auction</h1>
+      </div>
+
+      <div class="content">
+        <!-- Left: Craft Details -->
+        <div class="craft-details">
+          <img id="craft-image" class="craft-image" src="" alt="Craft" />
+          <h3 style="margin-bottom: 20px; color: #667eea">Craft Details</h3>
+
+          <div class="detail-item">
+            <span class="detail-label">Item Type:</span>
+            <span class="detail-value" id="item-type">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Craft Type:</span>
+            <span class="detail-value" id="craft-type">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Origin:</span>
+            <span class="detail-value" id="place-origin">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Complexity:</span>
+            <span class="detail-value"><span id="complexity">-</span>/10</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Days Taken:</span>
+            <span class="detail-value" id="days-taken">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Venue:</span>
+            <span class="detail-value" id="venue">-</span>
+          </div>
+
+          <div class="your-price">
+            <h3>Your Asking Price</h3>
+            <div class="price-amount">₹<span id="your-price">0</span></div>
+          </div>
+        </div>
+
+        <!-- Right: Bids -->
+        <div class="auction-section">
+          <div class="auction-header">
+            <h2>Middleman Bids</h2>
+            <div class="timer" id="timer">⏱️ 24:00:00</div>
+          </div>
+
+          <div class="bids-container" id="bids-container">
+            <div class="no-bids">
+              <div class="no-bids-icon">⏳</div>
+              <p>Waiting for middlemen to place bids...</p>
+            </div>
+          </div>
+
+          <div class="action-footer">
+            <button
+              class="btn-finalize"
+              id="finalize-btn"
+              onclick="finalizeDeal()"
+              disabled
+            >
+              Select & Finalize Deal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/negotiation.js"></script>
+  </body>
+</html>
+        font-size: 32px;
+        font-weight: bold;
+      }
+
+      .auction-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+      }
+
+      .auction-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .auction-header h2 {
+        color: #667eea;
+      }
+
+      .timer {
+        background: #ff9800;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: bold;
+      }
+
+      .bids-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-height: 600px;
+        overflow-y: auto;
+      }
+
+      .bid-card {
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.05) 0%,
+          rgba(118, 75, 162, 0.05) 100%
+        );
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .bid-card:hover {
+        border-color: #667eea;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+      }
+
+      .bid-card.selected {
+        border-color: #4caf50;
+        background: linear-gradient(
+          135deg,
+          rgba(76, 175, 80, 0.1) 0%,
+          rgba(69, 160, 73, 0.1) 100%
+        );
+      }
+
+      .bid-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .middleman-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .middleman-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .middleman-name {
+        font-weight: 600;
+        color: #333;
+        font-size: 18px;
+      }
+
+      .bid-amount {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4caf50;
+      }
+
+      .middleman-stats {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+      }
+
+      .stat {
+        font-size: 13px;
+        color: #666;
+      }
+
+      .stat strong {
+        color: #667eea;
+      }
+
+      .bid-message {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .commission-info {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #888;
+      }
+
+      .selected-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #4caf50;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .action-footer {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #eee;
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn-finalize {
+        flex: 1;
+        padding: 15px;
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-finalize:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+      }
+
+      .btn-finalize:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      .no-bids {
+        text-align: center;
+        padding: 50px;
+        color: #888;
+      }
+
+      .no-bids-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 968px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Middleman Auction</h1>
+        <button class="back-btn" onclick="goBack()">← Back</button>
+      </div>
+
+      <div class="content">
+        <!-- Left: Craft Details -->
+        <div class="craft-details">
+          <img id="craft-image" class="craft-image" src="" alt="Craft" />
+          <h3 style="margin-bottom: 20px; color: #667eea">Craft Details</h3>
+
+          <div class="detail-item">
+            <span class="detail-label">Item Type:</span>
+            <span class="detail-value" id="item-type">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Craft Type:</span>
+            <span class="detail-value" id="craft-type">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Origin:</span>
+            <span class="detail-value" id="place-origin">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Complexity:</span>
+            <span class="detail-value"><span id="complexity">-</span>/10</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Days Taken:</span>
+            <span class="detail-value" id="days-taken">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Venue:</span>
+            <span class="detail-value" id="venue">-</span>
+          </div>
+
+          <div class="your-price">
+            <h3>Your Asking Price</h3>
+            <div class="price-amount">₹<span id="your-price">0</span></div>
+          </div>
+        </div>
+
+        <!-- Right: Bids -->
+        <div class="auction-section">
+          <div class="auction-header">
+            <h2>Middleman Bids</h2>
+            <div class="timer" id="timer">⏱️ 24:00:00</div>
+          </div>
+
+          <div class="bids-container" id="bids-container">
+            <div class="no-bids">
+              <div class="no-bids-icon">⏳</div>
+              <p>Waiting for middlemen to place bids...</p>
+            </div>
+          </div>
+
+          <div class="action-footer">
+            <button
+              class="btn-finalize"
+              id="finalize-btn"
+              onclick="finalizeDeal()"
+              disabled
+            >
+              Select & Finalize Deal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let selectedBid = null;
+      let currentCraft = null;
+
+      // Load pending craft
+      window.onload = function () {
+        currentCraft = JSON.parse(localStorage.getItem("pendingCraft"));
+        if (!currentCraft) {
+          alert("No craft data found!");
+          window.location.href = "upload-craft.html";
+          return;
+        }
+
+        displayCraftDetails();
+        generateMockBids();
+        startTimer();
+      };
+
+      function displayCraftDetails() {
+        document.getElementById("item-type").textContent =
+          currentCraft.itemType;
+        document.getElementById("craft-type").textContent =
+          currentCraft.craftType;
+        document.getElementById("place-origin").textContent =
+          currentCraft.placeOrigin;
+        document.getElementById("complexity").textContent =
+          currentCraft.complexity;
+        document.getElementById("days-taken").textContent =
+          currentCraft.daysTaken;
+        document.getElementById("venue").textContent = currentCraft.venue;
+        document.getElementById("your-price").textContent =
+          currentCraft.estimatedPrice;
+      }
+
+      // Generate mock middleman bids
+      function generateMockBids() {
+        const middlemen = [
+          { name: "Rajesh Kumar", rating: 4.8, deals: 152, commission: 8 },
+          { name: "Priya Sharma", rating: 4.9, deals: 203, commission: 7 },
+          { name: "Amit Patel", rating: 4.7, deals: 98, commission: 9 },
+          { name: "Kavita Singh", rating: 4.6, deals: 127, commission: 10 },
+          { name: "Suresh Mehta", rating: 4.9, deals: 189, commission: 7.5 },
+        ];
+
+        const basePrice = currentCraft.estimatedPrice;
+        const bidsContainer = document.getElementById("bids-container");
+        bidsContainer.innerHTML = "";
+
+        middlemen.forEach((middleman, index) => {
+          // Generate bid price (slightly varied from base)
+          const variation = Math.random() * 0.2 - 0.1; // -10% to +10%
+          const bidAmount = Math.round(basePrice * (1 + variation));
+          const commission = Math.round(
+            bidAmount * (middleman.commission / 100),
+          );
+          const artisanReceives = bidAmount - commission;
+
+          const bidCard = document.createElement("div");
+          bidCard.className = "bid-card";
+          bidCard.onclick = () => selectBid(index, artisanReceives);
+
+          bidCard.innerHTML = `
+                    <div class="bid-header">
+                        <div class="middleman-info">
+                            <div class="middleman-avatar">${middleman.name.charAt(0)}</div>
+                            <div>
+                                <div class="middleman-name">${middleman.name}</div>
+                            </div>
+                        </div>
+                        <div class="bid-amount">₹${bidAmount.toLocaleString()}</div>
+                    </div>
+                    <div class="middleman-stats">
+                        <div class="stat">⭐ <strong>${middleman.rating}</strong> Rating</div>
+                        <div class="stat">📦 <strong>${middleman.deals}</strong> Deals</div>
+                        <div class="stat">💰 <strong>${middleman.commission}%</strong> Commission</div>
+                    </div>
+                    <div class="bid-message">
+                        "Interested in your ${currentCraft.craftType}! I have buyers lined up for ${currentCraft.venue} events. Can guarantee quick sale within 7 days."
+                    </div>
+                    <div class="commission-info">
+                        💡 You receive: ₹${artisanReceives.toLocaleString()} (after ${middleman.commission}% commission)
+                    </div>
+                `;
+
+          bidsContainer.appendChild(bidCard);
+        });
+      }
+
+      function selectBid(index, amount) {
+        // Remove previous selection
+        document.querySelectorAll(".bid-card").forEach((card) => {
+          card.classList.remove("selected");
+          const badge = card.querySelector(".selected-badge");
+          if (badge) badge.remove();
+        });
+
+        // Add selection
+        const cards = document.querySelectorAll(".bid-card");
+        cards[index].classList.add("selected");
+
+        const badge = document.createElement("div");
+        badge.className = "selected-badge";
+        badge.textContent = "✓ Selected";
+        cards[index].appendChild(badge);
+
+        selectedBid = { index, amount };
+        document.getElementById("finalize-btn").disabled = false;
+      }
+
+      function finalizeDeal() {
+        if (!selectedBid) return;
+
+        // Update user stats
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        const stats = JSON.parse(
+          localStorage.getItem("userStats_" + currentUser.email),
+        ) || {
+          totalEarnings: 0,
+          craftsSold: 0,
+          activeListings: 0,
+        };
+
+        stats.totalEarnings += selectedBid.amount;
+        stats.craftsSold += 1;
+        stats.activeListings += 1;
+        localStorage.setItem(
+          "userStats_" + currentUser.email,
+          JSON.stringify(stats),
+        );
+
+        // Save craft with negotiated price
+        const crafts = JSON.parse(localStorage.getItem("crafts")) || [];
+        crafts.push({
+          ...currentCraft,
+          finalPrice: selectedBid.amount,
+          artisan: currentUser.email,
+          status: "listed",
+          timestamp: new Date().toISOString(),
+        });
+        localStorage.setItem("crafts", JSON.stringify(crafts));
+
+        // Clear pending craft
+        localStorage.removeItem("pendingCraft");
+
+        alert(
+          `Deal finalized! You will receive ₹${selectedBid.amount.toLocaleString()}`,
+        );
+        window.location.href = "marketplace.html";
+      }
+
+      function startTimer() {
+        let timeLeft = 24 * 60 * 60; // 24 hours in seconds
+
+        setInterval(() => {
+          timeLeft--;
+          const hours = Math.floor(timeLeft / 3600);
+          const minutes = Math.floor((timeLeft % 3600) / 60);
+          const seconds = timeLeft % 60;
+
+          document.getElementById("timer").textContent =
+            `⏱️ ${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+          if (timeLeft <= 0) {
+            alert("Auction ended!");
+          }
+        }, 1000);
+      }
+
+      function goBack() {
+        if (confirm("Are you sure? Your auction will be cancelled.")) {
+          localStorage.removeItem("pendingCraft");
+          window.location.href = "upload-craft.html";
+        }
+      }
+    </script>
+  </body>
+</html>

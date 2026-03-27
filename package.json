@@ -1,0 +1,30 @@
+{
+  "name": "aicraft",
+  "version": "1.0.0",
+  "description": "AI-Powered Artisan Marketplace - Empowering Local Craftsmakers",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "python app.py",
+    "prod": "gunicorn -w 4 -b 0.0.0.0:5000 app:app",
+    "install": "pip install -r requirements.txt"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/aicraft"
+  },
+  "keywords": [
+    "artisan",
+    "crafts",
+    "AI",
+    "marketplace",
+    "negotiation",
+    "price-estimation"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "python": ">=3.9",
+    "node": ">=14.0.0"
+  }
+}

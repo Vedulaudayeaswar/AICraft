@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - AICraft</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="settings-modal" id="settingsModal">
+      <div class="settings-content">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button class="settings-close" onclick="closeSettings()">
+            &times;
+          </button>
+        </div>
+
+        <div class="settings-body">
+          <!-- Earnings Section -->
+          <div class="settings-section">
+            <div class="section-header">
+              <i class="fas fa-chart-line"></i>
+              <h3>Your Earnings</h3>
+            </div>
+            <div class="earnings-display">
+              <div class="earnings-card">
+                <span class="earnings-label">Total Earned</span>
+                <span class="earnings-amount" id="totalEarnings">₹0</span>
+              </div>
+              <div class="earnings-card">
+                <span class="earnings-label">Crafts Sold</span>
+                <span class="earnings-amount" id="craftsSold">0</span>
+              </div>
+              <div class="earnings-card">
+                <span class="earnings-label">Active Listings</span>
+                <span class="earnings-amount" id="activeListings">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme Section -->
+          <div class="settings-section">
+            <div class="section-header">
+              <i class="fas fa-palette"></i>
+              <h3>Theme</h3>
+            </div>
+            <div class="theme-options">
+              <div class="theme-option">
+                <input
+                  type="radio"
+                  id="darkMode"
+                  name="theme"
+                  value="dark"
+                  checked
+                />
+                <label for="darkMode" class="theme-label">
+                  <div class="theme-preview dark-preview"></div>
+                  <span>Dark Mode</span>
+                </label>
+              </div>
+              <div class="theme-option">
+                <input type="radio" id="lightMode" name="theme" value="light" />
+                <label for="lightMode" class="theme-label">
+                  <div class="theme-preview light-preview"></div>
+                  <span>Light Mode</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contrast Section -->
+          <div class="settings-section">
+            <div class="section-header">
+              <i class="fas fa-adjust"></i>
+              <h3>Contrast</h3>
+            </div>
+            <div class="contrast-options">
+              <div class="contrast-option">
+                <input
+                  type="radio"
+                  id="normalContrast"
+                  name="contrast"
+                  value="normal"
+                  checked
+                />
+                <label for="normalContrast" class="contrast-label">
+                  <span>Normal</span>
+                </label>
+              </div>
+              <div class="contrast-option">
+                <input
+                  type="radio"
+                  id="highContrast"
+                  name="contrast"
+                  value="high"
+                />
+                <label for="highContrast" class="contrast-label">
+                  <span>High Contrast</span>
+                </label>
+              </div>
+            </div>
+            <p class="contrast-hint">
+              High contrast improves visibility and readability
+            </p>
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button class="btn-save" onclick="saveSettings()">
+            Save Settings
+          </button>
+          <button class="btn-cancel" onclick="closeSettings()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/settings.js"></script>
+  </body>
+</html>

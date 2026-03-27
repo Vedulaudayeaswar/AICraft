@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Negotiate Price</title>
+    <link rel="stylesheet" href="../css/negotiation.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="page-header">
+        <a href="index.html" class="logo">
+          <span>🎨</span>
+          <span>AICraft</span>
+        </a>
+        <h1>Middleman Auction</h1>
+        <button class="back-btn" onclick="goBack()">← Back</button>
+      </div>
+
+      <div class="content">
+        <!-- Left: Craft Details -->
+        <div class="craft-details">
+          <img id="craft-image" class="craft-image" src="" alt="Craft" />
+          <h3 style="margin-bottom: 20px">Craft Details</h3>
+
+          <div class="detail-item">
+            <span class="detail-label">Item Type:</span>
+            <span class="detail-value" id="item-type">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Craft Type:</span>
+            <span class="detail-value" id="craft-type">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Origin:</span>
+            <span class="detail-value" id="place-origin">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Complexity:</span>
+            <span class="detail-value"><span id="complexity">-</span>/10</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Days Taken:</span>
+            <span class="detail-value" id="days-taken">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Venue:</span>
+            <span class="detail-value" id="venue">-</span>
+          </div>
+
+          <div class="your-price">
+            <h3>Your Asking Price</h3>
+            <div class="price-amount">₹<span id="your-price">0</span></div>
+          </div>
+        </div>
+
+        <!-- Right: Bids -->
+        <div class="auction-section">
+          <div class="auction-header">
+            <h2>Middleman Bids</h2>
+            <div class="timer" id="timer">⏱️ 24:00:00</div>
+          </div>
+
+          <div class="bids-container" id="bids-container">
+            <div class="no-bids">
+              <div class="no-bids-icon">⏳</div>
+              <p>Waiting for middlemen to place bids...</p>
+            </div>
+          </div>
+
+          <div class="negotiation-chat" id="negotiation-chat">
+            <h3>Negotiation Chat</h3>
+            <p class="chat-note" id="chat-note">
+              Select a middleman bid above to start bargaining.
+            </p>
+            <div class="chat-messages" id="neg-chat-messages"></div>
+            <div class="chat-input-row">
+              <input
+                type="number"
+                id="neg-offer-input"
+                placeholder="Enter your counter offer (INR)"
+                disabled
+              />
+              <button
+                id="neg-send-btn"
+                onclick="sendNegotiationOffer()"
+                disabled
+              >
+                Send Offer
+              </button>
+            </div>
+          </div>
+
+          <div class="action-footer">
+            <button
+              class="btn-finalize"
+              id="finalize-btn"
+              onclick="finalizeDeal()"
+              disabled
+            >
+              Select & Finalize Deal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/profile.js"></script>
+    <script src="../js/negotiation.js"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Middlemen - AICraft</title>
+    <link rel="stylesheet" href="../css/middlemen.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="main-header">
+      <div class="logo">
+        <span>🎨</span>
+        <span>AICraft</span>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <div class="nav-item dropdown" id="craftsDropdown">
+          <span>Crafts</span>
+          <div class="dropdown-content" id="craftsMenu">
+            <div class="dropdown-section">
+              <div class="dropdown-title">Browse Crafts</div>
+              <a href="crafts.html" class="dropdown-item new">Recent Crafts</a>
+              <a href="crafts.html?filter=saree" class="dropdown-item"
+                >Sarees</a
+              >
+              <a href="crafts.html?filter=sculpture" class="dropdown-item"
+                >Sculptures</a
+              >
+              <a href="crafts.html?filter=painting" class="dropdown-item"
+                >Paintings</a
+              >
+              <a href="crafts.html?filter=pottery" class="dropdown-item"
+                >Pottery</a
+              >
+              <a href="crafts.html?filter=woodwork" class="dropdown-item"
+                >Woodwork</a
+              >
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-section">
+              <a href="#upload" class="dropdown-item upload-item">
+                ✨ Upload New Craft
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="middlemen.html">Middlemen</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <div class="header-right">
+        <select class="language-selector" aria-label="Language selector">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+        <button
+          class="cta-button"
+          onclick="window.location.href = 'index.html'"
+          data-i18n="middlemen.backToHome"
+        >
+          ← Back to Home
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-header">
+      <h1 data-i18n="middlemen.pageTitle">Active Middlemen</h1>
+      <p data-i18n="middlemen.pageDesc">
+        Verified buyers participating in the marketplace
+      </p>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-number">156</div>
+        <div class="stat-label" data-i18n="middlemen.activeCount">
+          Active Middlemen
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2,450</div>
+        <div class="stat-label" data-i18n="middlemen.totalDeals">
+          Total Deals
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4.7</div>
+        <div class="stat-label" data-i18n="middlemen.avgRating">Avg Rating</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label" data-i18n="middlemen.successRate">
+          Success Rate
+        </div>
+      </div>
+    </div>
+
+    <!-- Middlemen Grid -->
+    <div class="middlemen-container">
+      <div class="middlemen-grid" id="middlemenGrid">
+        <!-- Cards will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <script src="../js/lang.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/middlemen.js"></script>
+  </body>
+</html>

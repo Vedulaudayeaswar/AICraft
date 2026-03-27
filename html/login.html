@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICraft - Secure Login & Registration</title>
+    <link rel="stylesheet" href="../css/login.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Background Canvas -->
+    <div id="canvas-container"></div>
+
+    <div class="container">
+      <!-- Left Section - 3D Bot -->
+      <div class="left-section">
+        <canvas id="bot-canvas"></canvas>
+      </div>
+
+      <!-- Right Section - Forms -->
+      <div class="right-section">
+        <div class="form-card">
+          <div class="logo">
+            <span>🎨</span>
+            <span>AICraft</span>
+          </div>
+
+          <h2 id="form-title">Welcome Back!</h2>
+          <p id="form-subtitle">Login to access your account</p>
+
+          <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('login')">
+              Login
+            </button>
+            <button class="tab-btn" onclick="switchTab('register')">
+              Register
+            </button>
+          </div>
+
+          <div id="message" class="message"></div>
+
+          <!-- Login Form -->
+          <div id="login-form" class="form-section active">
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" required />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" required />
+              </div>
+              <button type="submit" class="submit-btn">Login</button>
+
+              <div class="divider">
+                <span>OR</span>
+              </div>
+
+              <div
+                id="google-signin-button-login"
+                class="google-btn-container"
+              ></div>
+            </form>
+          </div>
+
+          <!-- Register Form -->
+          <div id="register-form" class="form-section">
+            <form onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="reg-firstname" required />
+              </div>
+              <div class="form-group">
+                <label>Middle Name (Optional)</label>
+                <input type="text" id="reg-middlename" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="reg-lastname" required />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" required />
+              </div>
+              <div class="form-group">
+                <label>User Type</label>
+                <select id="reg-usertype" required>
+                  <option value="">Select user type</option>
+                  <option value="artisan">Artisan</option>
+                  <option value="viewer">Viewer</option>
+                  <option value="middleman">Middleman</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input
+                  type="password"
+                  id="reg-password"
+                  oninput="validatePassword()"
+                  required
+                />
+                <div class="password-requirements" id="password-req">
+                  • Minimum 8 characters<br />
+                  • At least 1 uppercase letter<br />
+                  • At least 1 special character<br />
+                  • At least 1 number
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="submit-btn"
+                id="register-btn"
+                disabled
+              >
+                Register
+              </button>
+
+              <div class="divider">
+                <span>OR</span>
+              </div>
+
+              <div
+                id="google-signin-button-register"
+                class="google-btn-container"
+              ></div>
+            </form>
+          </div>
+
+          <div class="back-home">
+            <a href="index.html"
+              ><i class="fas fa-arrow-left"></i> Back to Home</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="../js/login.js"></script>
+  </body>
+</html>

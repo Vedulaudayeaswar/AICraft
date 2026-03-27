@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Crafts - AICraft</title>
+    <link rel="stylesheet" href="../css/crafts.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header (same as index.html) -->
+    <header id="main-header">
+      <div class="logo">
+        <span>🎨</span>
+        <span>AICraft</span>
+      </div>
+      <nav>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="crafts.html" class="active" data-i18n="nav.recent"
+          >Recent Crafts</a
+        >
+        <div class="nav-item dropdown" id="craftsDropdown">
+          <span data-i18n="nav.craftsDropdown">Crafts</span>
+          <div class="dropdown-content" id="craftsMenu">
+            <div class="dropdown-section">
+              <div class="dropdown-title" data-i18n="dropdown.browseCrafts">
+                Browse Crafts
+              </div>
+              <a
+                href="crafts.html"
+                class="dropdown-item new"
+                data-i18n="nav.recent"
+                >Recent Crafts</a
+              >
+              <a
+                href="crafts.html?filter=sarees"
+                class="dropdown-item"
+                data-i18n="category.sarees"
+                >Sarees</a
+              >
+              <a
+                href="crafts.html?filter=sculptures"
+                class="dropdown-item"
+                data-i18n="category.sculptures"
+                >Sculptures</a
+              >
+              <a
+                href="crafts.html?filter=paintings"
+                class="dropdown-item"
+                data-i18n="category.paintings"
+                >Paintings</a
+              >
+              <a
+                href="crafts.html?filter=pottery"
+                class="dropdown-item"
+                data-i18n="category.pottery"
+                >Pottery</a
+              >
+              <a
+                href="crafts.html?filter=woodwork"
+                class="dropdown-item"
+                data-i18n="category.woodwork"
+                >Woodwork</a
+              >
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-section">
+              <a
+                href="upload-craft.html"
+                class="dropdown-item upload-item"
+                data-i18n="dropdown.uploadCraft"
+                >✨ Upload New Craft</a
+              >
+            </div>
+          </div>
+        </div>
+        <a href="middlemen.html" data-i18n="nav.middlemen">Middlemen</a>
+        <a href="login.html" data-i18n="nav.login">Login</a>
+      </nav>
+      <div class="header-right">
+        <select class="language-selector" aria-label="Language selector">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+        <button class="cta-button" data-i18n="header.join">Join Now</button>
+      </div>
+    </header>
+
+    <!-- Crafts Explorer Section -->
+    <section class="crafts-explorer">
+      <div class="crafts-header">
+        <h1 data-i18n="crafts.pageTitle">Explore Traditional Crafts</h1>
+        <p data-i18n="crafts.pageDesc">
+          Discover the rich heritage of Indian handmade crafts
+        </p>
+      </div>
+
+      <div class="category-filters">
+        <button class="category-pill active" data-category="all">
+          <span class="pill-emoji">✨</span>
+          <span data-i18n="category.all">All Crafts</span>
+        </button>
+        <button class="category-pill" data-category="sarees">
+          <span class="pill-emoji">🧵</span>
+          <span data-i18n="category.sarees">Sarees</span>
+        </button>
+        <button class="category-pill" data-category="sculptures">
+          <span class="pill-emoji">🗿</span>
+          <span data-i18n="category.sculptures">Sculptures</span>
+        </button>
+        <button class="category-pill" data-category="paintings">
+          <span class="pill-emoji">🎨</span>
+          <span data-i18n="category.paintings">Paintings</span>
+        </button>
+        <button class="category-pill" data-category="pottery">
+          <span class="pill-emoji">🏺</span>
+          <span data-i18n="category.pottery">Pottery</span>
+        </button>
+        <button class="category-pill" data-category="woodwork">
+          <span class="pill-emoji">🪵</span>
+          <span data-i18n="category.woodwork">Woodwork</span>
+        </button>
+      </div>
+
+      <div class="crafts-grid" id="craftsGrid">
+        <!-- Cards will be dynamically inserted here -->
+      </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <a
+          href="crafts.html"
+          class="modal-back-btn"
+          data-i18n="modal.backToCrafts"
+          >← Back to Crafts</a
+        >
+        <div class="video-container">
+          <iframe
+            id="videoFrame"
+            src=""
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/lang.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/crafts.js"></script>
+  </body>
+</html>

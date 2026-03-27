@@ -1,0 +1,732 @@
+/* Settings Modal Styles */
+.settings-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.settings-modal.show {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.settings-content {
+  background: rgba(31, 31, 31, 0.98);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.3s ease;
+  backdrop-filter: blur(20px);
+}
+
+.settings-header {
+  padding: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-header h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.settings-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.settings-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(90deg);
+}
+
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.settings-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.settings-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.settings-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.settings-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Settings Section */
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-header i {
+  color: #4dd0e1;
+  font-size: 1.2rem;
+}
+
+.section-header h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Earnings Display */
+.earnings-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.earnings-card {
+  background: linear-gradient(
+    135deg,
+    rgba(77, 208, 225, 0.1),
+    rgba(0, 255, 200, 0.1)
+  );
+  border: 1px solid rgba(77, 208, 225, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.earnings-card:hover {
+  border-color: rgba(77, 208, 225, 0.6);
+  transform: translateY(-2px);
+}
+
+.earnings-label {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.earnings-amount {
+  color: #4dd0e1;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Theme Options */
+.theme-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.theme-option {
+  position: relative;
+}
+
+.theme-option input[type="radio"] {
+  display: none;
+}
+
+.theme-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.theme-option input[type="radio"]:checked + .theme-label {
+  border-color: #4dd0e1;
+  background: rgba(77, 208, 225, 0.1);
+}
+
+.theme-preview {
+  width: 100%;
+  height: 60px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-preview {
+  background: linear-gradient(135deg, #1f1f1f, #2d2d2d);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.light-preview {
+  background: linear-gradient(135deg, #f5f5f5, #ffffff);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.theme-label span {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Contrast Options */
+.contrast-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contrast-option {
+  position: relative;
+}
+
+.contrast-option input[type="radio"] {
+  display: none;
+}
+
+.contrast-label {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.02);
+  color: #fff;
+  font-weight: 500;
+}
+
+.contrast-option input[type="radio"]:checked + .contrast-label {
+  border-color: #4dd0e1;
+  background: rgba(77, 208, 225, 0.1);
+}
+
+.contrast-option input[type="radio"]:checked + .contrast-label::before {
+  content: "✓";
+  width: 20px;
+  height: 20px;
+  background: #4dd0e1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.contrast-label::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+}
+
+.contrast-hint {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin: 0;
+  margin-top: 8px;
+  padding: 0 0 0 32px;
+}
+
+/* Settings Footer */
+.settings-footer {
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #4dd0e1, #00ffc8);
+  color: #000;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(77, 208, 225, 0.4);
+}
+
+.btn-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Light Mode Theme Variables */
+body.light-mode {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.light-mode .settings-content {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+body.light-mode .settings-header {
+  border-bottom-color: #e0e0e0;
+  background: #f9f9f9;
+}
+
+body.light-mode .section-header h3,
+body.light-mode .settings-header h2 {
+  color: #000000;
+  font-weight: 600;
+}
+
+body.light-mode .section-header i {
+  color: #4dd0e1;
+}
+
+body.light-mode .earnings-label,
+body.light-mode .contrast-hint {
+  color: #666666;
+}
+
+body.light-mode .earnings-amount {
+  color: #4dd0e1;
+}
+
+body.light-mode .earnings-card {
+  background: #f0f9fb;
+  border: 1px solid #d0e8eb;
+}
+
+body.light-mode .earnings-card:hover {
+  border-color: #4dd0e1;
+}
+
+body.light-mode .theme-label {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  color: #000000;
+}
+
+body.light-mode .theme-label span {
+  color: #000000;
+}
+
+body.light-mode .theme-option input[type="radio"]:checked + .theme-label {
+  background: #e0f7fa;
+  border-color: #4dd0e1;
+}
+
+body.light-mode .contrast-label {
+  color: #000000;
+  border-color: #e0e0e0;
+  background: #ffffff;
+}
+
+body.light-mode .contrast-option input[type="radio"]:checked + .contrast-label {
+  background: #e0f7fa;
+  border-color: #4dd0e1;
+}
+
+body.light-mode
+  .contrast-option
+  input[type="radio"]:checked
+  + .contrast-label::before {
+  background: #4dd0e1;
+  color: #000;
+}
+
+body.light-mode .contrast-label::before {
+  border-color: #cccccc;
+}
+
+body.light-mode .btn-save {
+  background: linear-gradient(135deg, #4dd0e1, #00ffc8);
+  color: #000;
+}
+
+body.light-mode .btn-cancel {
+  background: #f0f0f0;
+  border-color: #cccccc;
+  color: #000000;
+}
+
+body.light-mode .btn-cancel:hover {
+  background: #e8e8e8;
+}
+
+body.light-mode .settings-footer {
+  background: #f9f9f9;
+  border-top-color: #e0e0e0;
+}
+
+body.light-mode .settings-body {
+  background: #ffffff;
+}
+
+body.light-mode .settings-body::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+body.light-mode .settings-body::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+body.light-mode .settings-body::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+/* Light mode page-wide styles */
+body.light-mode main,
+body.light-mode .container,
+body.light-mode section {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.light-mode a {
+  color: #4dd0e1;
+}
+
+body.light-mode a:hover {
+  color: #00d9d9;
+}
+
+body.light-mode button:not(.btn-save) {
+  color: #000000;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+  background: #f9f9f9;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode input:focus,
+body.light-mode textarea:focus,
+body.light-mode select:focus {
+  border-color: #4dd0e1;
+  background: #ffffff;
+}
+
+/* High Contrast Mode */
+body.high-contrast {
+  --primary-color: #000;
+  --secondary-color: #fff;
+  --accent-color: #ffff00;
+  --border-color: #000;
+}
+
+body.high-contrast,
+body.high-contrast.light-mode {
+  background: #fff;
+  color: #000;
+}
+
+body.high-contrast .settings-content {
+  background: #fff;
+  border: 3px solid #000;
+}
+
+body.high-contrast .settings-header,
+body.high-contrast .settings-footer {
+  border-color: #000;
+}
+
+body.high-contrast header {
+  border-color: #000;
+}
+
+body.high-contrast .section-header h3,
+body.high-contrast .settings-header h2 {
+  color: #000;
+  font-weight: 700;
+}
+
+body.high-contrast .earnings-card {
+  border: 2px solid #000;
+  background: #ffff00;
+  color: #000;
+}
+
+body.high-contrast .earnings-label {
+  color: #000;
+  font-weight: 700;
+}
+
+body.high-contrast .earnings-amount {
+  color: #000;
+  font-weight: 900;
+}
+
+body.high-contrast .theme-label,
+body.high-contrast .contrast-label {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+}
+
+body.high-contrast .theme-option input[type="radio"]:checked + .theme-label,
+body.high-contrast
+  .contrast-option
+  input[type="radio"]:checked
+  + .contrast-label {
+  background: #ffff00;
+  border: 3px solid #000;
+}
+
+body.high-contrast .btn-save {
+  background: #000;
+  color: #ffff00;
+  border: 2px solid #000;
+  font-weight: 700;
+}
+
+body.high-contrast .btn-cancel {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  font-weight: 700;
+}
+
+/* General light mode adjustments - Keep header dark as is, make body white */
+body.light-mode nav a {
+  color: #ffffff;
+}
+
+body.light-mode nav a:hover {
+  color: #4dd0e1;
+}
+
+/* Comprehensive light mode for all elements */
+body.light-mode .container,
+body.light-mode .content,
+body.light-mode .card,
+body.light-mode .craft-card,
+body.light-mode .bid-card,
+body.light-mode .middleman-card,
+body.light-mode .upload-section {
+  background: #ffffff;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .dropdown-content,
+body.light-mode .dropdown-item {
+  background: #ffffff;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .dropdown-item:hover {
+  background: #e0f7fa;
+  color: #000000;
+}
+
+body.light-mode .modal,
+body.light-mode .dialog {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.light-mode .section,
+body.light-mode .panel,
+body.light-mode .box {
+  background: #ffffff;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode h5,
+body.light-mode h6 {
+  color: #000000;
+}
+
+body.light-mode p,
+body.light-mode span,
+body.light-mode div {
+  color: #000000;
+}
+
+body.light-mode label {
+  color: #000000;
+}
+
+body.light-mode .btn:not(.btn-save):not(.btn-primary),
+body.light-mode button:not(.btn-save):not(.btn-primary) {
+  background: #f0f0f0;
+  color: #000000;
+  border-color: #cccccc;
+}
+
+body.light-mode .btn:hover:not(.btn-save),
+body.light-mode button:hover:not(.btn-save) {
+  background: #e8e8e8;
+}
+
+body.light-mode .profile-menu {
+  background: #ffffff;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .profile-menu-header {
+  background: #f9f9f9;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .profile-menu-name {
+  color: #000000;
+}
+
+body.light-mode .profile-menu-email,
+body.light-mode .profile-menu-type {
+  color: #666666;
+}
+
+body.light-mode .profile-menu-item {
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .profile-menu-item:hover {
+  background: #e0f7fa;
+  color: #4dd0e1;
+}
+
+body.light-mode table {
+  background: #ffffff;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode thead {
+  background: #f9f9f9;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode tbody tr:hover {
+  background: #f5f5f5;
+}
+
+body.light-mode .form-group {
+  color: #000000;
+}
+
+body.light-mode .form-control {
+  background: #f9f9f9;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .form-control:focus {
+  background: #ffffff;
+  border-color: #4dd0e1;
+}
+
+body.light-mode .alert,
+body.light-mode .toast {
+  background: #f9f9f9;
+  color: #000000;
+  border-color: #e0e0e0;
+}
+
+body.light-mode .text-muted {
+  color: #666666;
+}
+
+body.light-mode .text-secondary {
+  color: #999999;
+}

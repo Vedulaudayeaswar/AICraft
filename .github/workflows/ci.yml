@@ -1,0 +1,62 @@
+name: AICraft CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Lint with Python
+        run: python -m py_compile app.py
+
+      - name: Test Flask app startup
+        run: python -c "from app import app; print('✓ Flask app imports successfully')"
+
+      - name: Run basic tests
+        run: |
+          python -c "import torch; print(f'✓ PyTorch {torch.__version__} loaded')"
+          python -c "import flask; print(f'✓ Flask {flask.__version__} loaded')"
+
+  build-and-push:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t aicraft:latest .
+
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Run Bandit on app.py
+        run: |
+          pip install bandit
+          bandit -r . -ll || true

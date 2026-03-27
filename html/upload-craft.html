@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload New Craft</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="../css/upload-craft.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="logo">
+        <span>🎨</span>
+        <span>CraftMarket</span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="crafts.html">Marketplace</a>
+        <a href="upload-craft.html">Upload Craft</a>
+      </nav>
+      <div class="header-right">
+        <div class="earnings" id="earnings-display">₹0</div>
+        <div class="profile-dropdown">
+          <div
+            class="profile-avatar"
+            onclick="toggleDropdown()"
+            id="profile-avatar"
+          >
+            A
+          </div>
+          <div class="dropdown-content" id="dropdown">
+            <div class="profile-info">
+              <p><strong id="user-name">Artisan Name</strong></p>
+              <p style="color: #6b7280; font-size: 12px" id="user-type">
+                Artisan
+              </p>
+            </div>
+            <div class="craft-stats">
+              <p>
+                <strong>Total Earnings:</strong> ₹<span id="total-earnings"
+                  >0</span
+                >
+              </p>
+              <p>
+                <strong>Crafts Sold:</strong> <span id="crafts-sold">0</span>
+              </p>
+              <p>
+                <strong>Active Listings:</strong>
+                <span id="active-listings">0</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Left Section - Big Robot -->
+      <div class="left-section">
+        <div class="bot-container">
+          <canvas id="bot-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Right Section - Upload & Analysis -->
+      <div class="right-section">
+        <h2 class="upload-title">Upload Your Craft</h2>
+
+        <div
+          class="upload-area"
+          id="upload-area"
+          onclick="document.getElementById('file-input').click()"
+        >
+          <div class="upload-icon">📸</div>
+          <p class="upload-text">
+            Click to upload or drag and drop your craft image
+          </p>
+          <p class="upload-subtext">Supported: JPG, PNG (Max 10MB)</p>
+        </div>
+        <input
+          type="file"
+          id="file-input"
+          accept="image/*"
+          style="display: none"
+          onchange="handleFileSelect(event)"
+        />
+
+        <div class="preview-container" id="preview-container">
+          <img id="preview-image" class="preview-image" alt="Craft Preview" />
+        </div>
+
+        <div class="spinner" id="spinner"></div>
+
+        <div class="chat-section" id="chat-section">
+          <div class="chat-messages" id="chat-messages">
+            <div class="message bot">
+              👋 Hello! I'm your craft assistant. Upload an image of your craft,
+              and I'll help you analyze and price it!
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Type your response..."
+              disabled
+            />
+            <button onclick="sendMessage()" id="send-btn" disabled>Send</button>
+          </div>
+        </div>
+
+        <div class="prediction-results" id="prediction-results">
+          <h3>AI Analysis Results</h3>
+          <div class="prediction-item">
+            <span class="prediction-label">Item Type:</span>
+            <span class="prediction-value" id="item-type">-</span>
+          </div>
+          <div class="prediction-item">
+            <span class="prediction-label">Craft Type:</span>
+            <span class="prediction-value" id="craft-type">-</span>
+          </div>
+          <div class="prediction-item">
+            <span class="prediction-label">Place of Origin:</span>
+            <span class="prediction-value" id="place-origin">-</span>
+          </div>
+          <div class="prediction-item">
+            <span class="prediction-label">Complexity (1-10):</span>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span class="prediction-value" id="complexity-score">-</span>
+              <div class="complexity-bar">
+                <div
+                  class="complexity-fill"
+                  id="complexity-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prediction-item" style="display: block; margin-top: 12px">
+            <span
+              class="prediction-label"
+              style="display: block; margin-bottom: 8px"
+              >Craft Explainability / Description:</span
+            >
+            <div
+              id="xai-description"
+              style="
+                color: #d1d5db;
+                line-height: 1.6;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                padding: 12px;
+              "
+            >
+              Description will appear after AI analysis.
+            </div>
+          </div>
+        </div>
+
+        <div class="price-display" id="price-display">
+          <h3>💰 Price Breakdown</h3>
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span class="price-label">Base ML Price:</span>
+              <span class="price-value" id="base-ml-price">₹0</span>
+            </div>
+            <div class="price-row market-adjustment">
+              <span class="price-label">Market Adjustment:</span>
+              <div class="adjustment-details">
+                <span class="adjustment-percent" id="adjustment-percent"
+                  >0%</span
+                >
+                <span class="adjustment-reason" id="adjustment-reason"
+                  >N/A</span
+                >
+              </div>
+            </div>
+            <div class="price-row final-price">
+              <span class="price-label"><strong>Final Price:</strong></span>
+              <div class="price-amount">
+                ₹<span id="estimated-price">0</span>
+              </div>
+            </div>
+          </div>
+          <p class="price-subtext">ML model + Ollama market analysis</p>
+        </div>
+
+        <div class="action-buttons" id="action-buttons" style="display: none">
+          <button class="btn btn-accept" onclick="acceptPrice()">
+            Accept & List
+          </button>
+          <button class="btn btn-negotiate" onclick="goToNegotiation()">
+            Negotiate Price
+          </button>
+        </div>
+
+        <div class="agent-actions">
+          <button
+            class="btn btn-negotiate"
+            id="run-agent-btn"
+            onclick="runAIMarketplace()"
+          >
+            Run AI Marketplace
+          </button>
+          <button
+            class="btn btn-accept"
+            id="voice-metadata-btn"
+            onclick="startVoiceMetadata()"
+          >
+            Voice Metadata (Bonus)
+          </button>
+        </div>
+
+        <div class="agent-progress-card" id="agent-progress-card">
+          <h3>AI Marketplace Progress</h3>
+          <div class="agent-progress-bar-wrap">
+            <div class="agent-progress-bar" id="agent-progress-bar"></div>
+          </div>
+          <div class="agent-step-list" id="agent-step-list">
+            <div class="agent-step-item" id="agent-step-0">Classifying...</div>
+            <div class="agent-step-item" id="agent-step-1">Pricing...</div>
+            <div class="agent-step-item" id="agent-step-2">
+              Checking market...
+            </div>
+            <div class="agent-step-item" id="agent-step-3">Negotiating...</div>
+            <div class="agent-step-item" id="agent-step-4">
+              Final decision...
+            </div>
+          </div>
+          <p class="agent-warning" id="agent-warning"></p>
+        </div>
+
+        <div class="agent-results" id="agent-results">
+          <h3>AI Marketplace Result</h3>
+          <div class="prediction-item">
+            <span class="prediction-label">Craft Type:</span>
+            <span class="prediction-value" id="agent-craft-type">-</span>
+          </div>
+          <div class="prediction-item">
+            <span class="prediction-label">Price Range:</span>
+            <span class="prediction-value" id="agent-price-range">-</span>
+          </div>
+          <div class="prediction-item">
+            <span class="prediction-label">Market Demand:</span>
+            <span class="prediction-value" id="agent-market-demand">-</span>
+          </div>
+
+          <h4 class="agent-subtitle">Buyer Bids</h4>
+          <div class="agent-bids" id="agent-bids"></div>
+
+          <div class="agent-final-decision" id="agent-final-decision">
+            Decision: -
+          </div>
+
+          <div class="prediction-item" style="display: block; margin-top: 12px">
+            <span
+              class="prediction-label"
+              style="display: block; margin-bottom: 8px"
+              >Explanation:</span
+            >
+            <div class="agent-explanation" id="agent-explanation">-</div>
+          </div>
+
+          <details class="agent-logs-wrap">
+            <summary>Audit Logs</summary>
+            <div class="agent-logs" id="agent-logs"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.2.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/upload-craft.js"></script>
+  </body>
+</html>
