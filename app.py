@@ -1132,6 +1132,21 @@ def health_check():
         'timestamp': datetime.now().isoformat()
     }), 200
 
+
+@app.route('/api/config/google-auth', methods=['GET'])
+def google_auth_config():
+    """Expose Google auth config to the frontend."""
+    return jsonify({
+        'client_id': os.environ.get(
+            'GOOGLE_CLIENT_ID',
+            '597300882741-p0npibll9ievlnh2o8thfaflmopubbgn.apps.googleusercontent.com',
+        ),
+        'allowed_origins': [
+            'http://localhost:5000',
+            'http://127.0.0.1:5000',
+        ],
+    }), 200
+
 @app.route('/api/classify', methods=['POST'])
 @timeout_handler(30)
 def classify_image():

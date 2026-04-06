@@ -898,6 +898,22 @@ function renderAgentResults(data) {
   const priceRange = data.price_range || {};
   const market = data.market_demand || {};
   const finalDecision = data.final_decision || "wait";
+  const finalPrice = Number(
+    data.final_price ||
+      priceRange.recommended_price ||
+      currentCraft?.estimatedPrice ||
+      0,
+  );
+
+  // Persist the AI-derived fixed price so Accept & List uses it.
+  currentCraft.fixedPrice = finalPrice;
+  currentCraft.estimatedPrice = finalPrice;
+
+  const estimatedPriceEl = document.getElementById("estimated-price");
+  if (estimatedPriceEl) {
+    estimatedPriceEl.textContent =
+      Math.round(finalPrice).toLocaleString("en-IN");
+  }
 
   document.getElementById("agent-craft-type").textContent =
     `${toTitleCase(data.craft_type)} (${((data.confidence || 0) * 100).toFixed(1)}%)`;
@@ -913,7 +929,7 @@ function renderAgentResults(data) {
   const decisionEl = document.getElementById("agent-final-decision");
   decisionEl.classList.remove("accept", "reject", "wait", "reupload");
   decisionEl.classList.add(finalDecision);
-  decisionEl.textContent = `Decision: ${toTitleCase(finalDecision)} | Final Price: INR ${data.final_price || 0}`;
+  decisionEl.textContent = `Decision: ${toTitleCase(finalDecision)} | Final Price: INR ${Math.round(finalPrice)}`;
 
   document.getElementById("agent-explanation").textContent =
     data.explanation || "No explanation generated.";
@@ -1132,9 +1148,14 @@ document
   });
 
 function acceptPrice() {
-  // Save craft with accepted price
-  saveCraft("accepted");
-  alert(`Craft listed successfully at ₹${currentCraft.estimatedPrice}!`);
+  // Save craft with final fixed price and update profile earnings.
+  const acceptedPrice = Math.round(
+    Number(currentCraft?.fixedPrice || currentCraft?.estimatedPrice || 0),
+  );
+  saveCraft("accepted", acceptedPrice);
+  alert(
+    `Craft listed successfully at ₹${acceptedPrice.toLocaleString("en-IN")}!`,
+  );
   window.location.href = "crafts.html";
 }
 
@@ -1144,10 +1165,19 @@ function goToNegotiation() {
   window.location.href = "negotiation.html";
 }
 
-function saveCraft(status) {
+function saveCraft(status, finalPrice) {
+  const listingPrice = Math.round(
+    Number(
+      finalPrice ||
+        currentCraft?.fixedPrice ||
+        currentCraft?.estimatedPrice ||
+        0,
+    ),
+  );
   const crafts = JSON.parse(localStorage.getItem("crafts")) || [];
   crafts.push({
     ...currentCraft,
+    finalPrice: listingPrice,
     artisan: currentUser.email,
     status: status,
     timestamp: new Date().toISOString(),
@@ -1162,8 +1192,29 @@ function saveCraft(status) {
     craftsSold: 0,
     activeListings: 0,
   };
+  stats.totalEarnings += listingPrice;
+  stats.craftsSold += 1;
   stats.activeListings += 1;
   localStorage.setItem("userStats_" + currentUser.email, JSON.stringify(stats));
+
+  updateProfileViaAPI(currentUser.email, "sold", listingPrice);
+  loadUserStats();
+}
+
+async function updateProfileViaAPI(userId, action, amount) {
+  try {
+    await fetch(`${API_BASE_URL}/api/profile/update`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user_id: userId,
+        action,
+        amount,
+      }),
+    });
+  } catch (error) {
+    console.error("Profile update error:", error);
+  }
 }
 
 // Initialize on load

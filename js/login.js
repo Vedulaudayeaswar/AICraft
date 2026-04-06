@@ -38,15 +38,45 @@ function saveDatabase() {
 }
 
 // Google Sign-In Configuration
-const GOOGLE_CLIENT_ID =
-  "597300882741-lvrka023ndetfpdjjh4f9febtjp9tphd.apps.googleusercontent.com";
+const DEFAULT_GOOGLE_CLIENT_ID =
+  "597300882741-p0npibll9ievlnh2o8thfaflmopubbgn.apps.googleusercontent.com";
+let GOOGLE_CLIENT_ID = DEFAULT_GOOGLE_CLIENT_ID;
+let googleAuthConfigPromise = null;
 
 // Initialize Google Sign-In when the page loads
 window.addEventListener("load", function () {
   initializeGoogleSignIn();
 });
 
-function initializeGoogleSignIn() {
+async function loadGoogleAuthConfig() {
+  if (googleAuthConfigPromise) {
+    return googleAuthConfigPromise;
+  }
+
+  googleAuthConfigPromise = fetch("/api/config/google-auth")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((config) => {
+      if (config && config.client_id) {
+        GOOGLE_CLIENT_ID = config.client_id;
+      }
+      return config;
+    })
+    .catch((error) => {
+      console.warn("Using fallback Google client ID:", error);
+      return { client_id: GOOGLE_CLIENT_ID };
+    });
+
+  return googleAuthConfigPromise;
+}
+
+async function initializeGoogleSignIn() {
+  await loadGoogleAuthConfig();
+
   if (typeof google !== "undefined") {
     // Initialize for login button
     google.accounts.id.initialize({
