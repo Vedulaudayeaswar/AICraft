@@ -258,6 +258,26 @@
             Decision: -
           </div>
 
+          <div
+            id="agent-decision-actions"
+            style="display: none; gap: 10px; margin-top: 12px"
+          >
+            <button
+              class="btn btn-accept"
+              id="agent-accept-btn"
+              onclick="acceptAIMarketplaceDecision()"
+            >
+              Accept AI Price
+            </button>
+            <button
+              class="btn btn-negotiate"
+              id="agent-skip-btn"
+              onclick="skipAIMarketplaceDecision()"
+            >
+              Not Now
+            </button>
+          </div>
+
           <div class="prediction-item" style="display: block; margin-top: 12px">
             <span
               class="prediction-label"

@@ -940,6 +940,23 @@ function renderAgentResults(data) {
   const warningEl = document.getElementById("agent-warning");
   warningEl.textContent = warnings.join(" | ");
 
+  currentCraft.aiFinalDecision = finalDecision;
+  currentCraft.aiFinalPrice = Math.round(finalPrice);
+
+  const actionWrap = document.getElementById("agent-decision-actions");
+  const acceptBtn = document.getElementById("agent-accept-btn");
+  const skipBtn = document.getElementById("agent-skip-btn");
+  if (actionWrap && acceptBtn && skipBtn) {
+    if (finalDecision === "accept" && !currentCraft?.aiDecisionApplied) {
+      actionWrap.style.display = "flex";
+      acceptBtn.disabled = false;
+      acceptBtn.textContent = `Accept AI Price (INR ${Math.round(finalPrice).toLocaleString("en-IN")})`;
+      skipBtn.disabled = false;
+    } else {
+      actionWrap.style.display = "none";
+    }
+  }
+
   if (
     warnings.includes("Low confidence, please re-upload") ||
     data.error_type === "low_confidence"
@@ -951,6 +968,50 @@ function renderAgentResults(data) {
   }
 
   document.getElementById("agent-results").style.display = "block";
+}
+
+function applyAIMarketplaceDecision(finalPrice) {
+  if (!currentUser) {
+    addBotMessage("Please login again to apply the AI marketplace result.");
+    return;
+  }
+
+  if (currentCraft?.aiDecisionApplied) {
+    return;
+  }
+
+  const appliedPrice = Math.round(Number(finalPrice || 0));
+  saveCraft("accepted", appliedPrice);
+  currentCraft.aiDecisionApplied = true;
+
+  const actionWrap = document.getElementById("agent-decision-actions");
+  if (actionWrap) {
+    actionWrap.style.display = "none";
+  }
+
+  addBotMessage(
+    `AI decision applied: craft listed at INR ${appliedPrice.toLocaleString("en-IN")}.`,
+  );
+}
+
+function acceptAIMarketplaceDecision() {
+  const finalPrice = Number(
+    currentCraft?.aiFinalPrice ||
+      currentCraft?.fixedPrice ||
+      currentCraft?.estimatedPrice ||
+      0,
+  );
+  applyAIMarketplaceDecision(finalPrice);
+}
+
+function skipAIMarketplaceDecision() {
+  const actionWrap = document.getElementById("agent-decision-actions");
+  if (actionWrap) {
+    actionWrap.style.display = "none";
+  }
+  addBotMessage(
+    "AI decision was not accepted. You can still use Accept & List or negotiate.",
+  );
 }
 
 function buildAgentMetadata() {
@@ -1148,6 +1209,12 @@ document
   });
 
 function acceptPrice() {
+  if (currentCraft?.aiDecisionApplied) {
+    alert("This craft is already listed from the AI marketplace decision.");
+    window.location.href = "crafts.html";
+    return;
+  }
+
   // Save craft with final fixed price and update profile earnings.
   const acceptedPrice = Math.round(
     Number(currentCraft?.fixedPrice || currentCraft?.estimatedPrice || 0),
