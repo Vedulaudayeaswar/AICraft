@@ -1,0 +1,53 @@
+AICraft - New User Setup Instructions (Windows)
+
+Follow these steps in order.
+
+1) Open terminal in project folder
+- Open Command Prompt, PowerShell, or Git Bash.
+- Go to this folder:
+  C:/Users/uday/Desktop/AICraft(wherever you have stored it)
+
+2) Create virtual environment (if not already created)
+- Run:
+  python -m venv .venv
+
+3) Activate virtual environment
+- Command Prompt:
+  .venv\Scripts\activate
+
+- PowerShell:
+  .venv\Scripts\Activate.ps1
+
+- Git Bash:
+  source .venv/Scripts/activate
+
+4) Install all required packages
+- Run:
+  pip install -r requirements.txt
+
+Note:
+- Use "requirements.txt" (not "requirement.txt").
+
+5) Start the app
+- Run:
+  python app.py
+
+6) Open in browser
+- Click or open this link:
+  http://localhost:5000/html/index.html
+
+Useful extra links
+- API health check:
+  http://localhost:5000/api/health
+
+If port 5000 is busy
+- Set another port and run again.
+- Command Prompt:
+  set PORT=5001 && python app.py
+- PowerShell:
+  $env:PORT=5001; python app.py
+- Git Bash:
+  PORT=5001 python app.py
+
+Then open:
+  http://localhost:5001/html/index.html
